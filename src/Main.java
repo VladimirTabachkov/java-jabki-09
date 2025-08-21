@@ -133,7 +133,7 @@ public class Main {
         }
     }
 
-    private static boolean areAnagrams(String a, String b) {
+    public static boolean areAnagrams(String a, String b) {
         if (a == null || b == null || a.isEmpty() || b.isEmpty() || a.length() != b.length()) {
             return false;
         }
@@ -141,7 +141,7 @@ public class Main {
         return charMap1.equals(areStringToMap(b));
     }
 
-    private static HashMap areStringToMap(String strInput) {
+    public static HashMap areStringToMap(String strInput) {
         HashMap<Character, Integer> hashMap = new HashMap<>();
         for (char a : strInput.toLowerCase().toCharArray()) {
             hashMap.put(a, hashMap.getOrDefault(a, 0) + 1);
@@ -176,5 +176,4 @@ public class Main {
         synSet.add(synonym);
         set.put(word, synSet);
     }
-
 }
