@@ -1,4 +1,10 @@
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class Main {
     public static void main(String[] args) {
@@ -44,7 +50,7 @@ public class Main {
          * Создание и вывод Map
          * Создайте HashMap<String, Integer> с названиями предметов и оценками. Выведите все пары ключ-значение
          */
-        HashMap<String, Integer> hashMap = new HashMap<>(
+        Map<String, Integer> hashMap = new HashMap<>(
                 Map.of(
                         "Math", 5,
                         "Алгебра", 5,
@@ -121,9 +127,9 @@ public class Main {
         synHashMap.put("магазин", new HashSet<>(List.of("лавка", "супермаркет", "универсам", "универмаг")));
         synHashMap.put("телефон", new HashSet<>(List.of("мобильник", "смартфон", "мобила", "звонилка", "айфон")));
         System.out.println(synHashMap);
-        addSynonum(synHashMap, "магазин", "гастроном");
+        addSynonym(synHashMap, "магазин", "гастроном");
         System.out.println(synHashMap);
-        addSynonum(synHashMap, "велосипед", "велик");
+        addSynonym(synHashMap, "велосипед", "велик");
         System.out.println(synHashMap);
     }
 
@@ -141,8 +147,8 @@ public class Main {
         return charMap1.equals(areStringToMap(b));
     }
 
-    public static HashMap areStringToMap(String strInput) {
-        HashMap<Character, Integer> hashMap = new HashMap<>();
+    public static Map areStringToMap(String strInput) {
+        Map<Character, Integer> hashMap = new HashMap<>();
         for (char a : strInput.toLowerCase().toCharArray()) {
             hashMap.put(a, hashMap.getOrDefault(a, 0) + 1);
         }
@@ -157,17 +163,17 @@ public class Main {
     public static String getStudentMaxBall(Map<String, Integer> hashMap) {
         int maxRating = Collections.max(hashMap.values());
         String stringName = "";
-        String stringDelimetr = "";
+        String stingDelimiter = "";
         for (Map.Entry<String, Integer> entry : hashMap.entrySet()) {
             if (entry.getValue().equals(maxRating)) {
-                stringName = stringName + stringDelimetr + entry.getKey();
-                stringDelimetr = ", ";
+                stringName = stringName + stingDelimiter + entry.getKey();
+                stingDelimiter = ", ";
             }
         }
         return stringName;
     }
 
-    public static void addSynonum(Map<String, Set<String>> set, String word, String synonym) {
+    public static void addSynonym(Map<String, Set<String>> set, String word, String synonym) {
         Set<String> synSet = set.get(word);
         if (synSet == null) {
             set.put(word, new HashSet<>(List.of(synonym)));
